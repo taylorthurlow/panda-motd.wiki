@@ -7,6 +7,8 @@ Create a new file in `update-motd.d` and call it `00-pandamotd`, (or really, wha
 ~~~bash
 #!/bin/sh
 
+export LANG=en_US.UTF-8
+
 echo "" > /var/log/panda-motd.error.log
 panda-motd /home/YOUR_USERNAME/.config/panda-motd.yaml 2> /var/log/panda-motd.error.log
 if [ -s "/var/log/panda-motd.error.log" ]
